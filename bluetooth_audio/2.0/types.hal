@@ -77,6 +77,7 @@ enum CodecType : uint32_t {
     BA_CELT = 0x11,
     APTX_ADAPTIVE = 0x12,
     APTX_TWS = 0x14,
+    LHDC = 0x20,
 };
 
 enum SampleRate : uint32_t {
@@ -213,6 +214,51 @@ enum LdacQualityIndex : uint8_t {
     QUALITY_ABR = 0x7F,
 };
 
+enum LhdcChannelMode : uint8_t {
+    UNKNOWN = 0x00,
+    STEREO = 0x01,
+};
+
+enum LhdcQualityIndex : uint8_t {
+    QUALITY_LOW4 = 0x04,
+    QUALITY_LOW = 0x05,
+    QUALITY_MID = 0x06,
+    QUALITY_HIGH = 0x07,
+    QUALITY_ABR = 0x08,
+};
+
+enum LhdcMode : uint8_t {
+    UNKNOWN = 0x00,
+    HQ = 0x01,
+    LL = 0x02,
+};
+
+enum LhdcVersion : uint8_t {
+    UNKNOWN = 0x00,
+    LHDC_V1 = 0x01,
+    LHDC_V2 = 0x02,
+    LHDC_V3 = 0x03,
+    LHDC_V4 = 0x04,
+    LHDC_V5 = 0x05,
+};
+
+enum LhdcMaxTargetBitrate : uint8_t {
+    MAX_TARGET_BITRATE_900K = 0x00,
+    MAX_TARGET_BITRATE_500K = 0x10,
+    MAX_TARGET_BITRATE_400K = 0x20,
+};
+
+enum LhdcChannelSplitMode : uint8_t {
+    A2DP_LHDC_CH_SPLIT_NONE = 0x01,
+    A2DP_LHDC_CH_SPLIT_TWS = 0x02,
+    A2DP_LHDC_CH_SPLIT_TWS_PLUS = 0x04,
+};
+
+enum LhdcFeatureState : uint8_t {
+    DISABLE = 0x00,
+    ENABLE = 0x01,
+};
+
 enum SessionParamType : uint8_t {
     UNKNOWN = 0x00,
     MTU = 0x01,
@@ -289,6 +335,22 @@ struct AptxTwsParameters {
     SampleRate sampleRate;
     ChannelMode channelMode;
     uint8_t syncMode;
+};
+
+struct LhdcParameters {
+    SampleRate sampleRate;
+    LhdcChannelMode channelMode;
+    LhdcQualityIndex qualityIndex;
+    BitsPerSample bitsPerSample;
+    LhdcMode lhdcMode;
+    LhdcVersion lhdcVersion;
+    LhdcMaxTargetBitrate lhdcMaxTargetBitrate;
+    LhdcChannelSplitMode lhdcChannelSplitMode;
+    LhdcFeatureState arEnable;
+    LhdcFeatureState metaEnable;
+    LhdcFeatureState llacEnable;
+    LhdcFeatureState mbrEnable;
+    LhdcFeatureState larcEnable;
 };
 
 /** Used for Hardware Encoding BA CELT codec parameters */
@@ -374,6 +436,7 @@ struct CodecConfiguration {
         AptxAdaptiveParameters aptxAdaptiveConfig;
         AptxTwsParameters aptxTwsConfig;
         BaCeltParameters baCeltConfig;
+        LhdcParameters lhdcConfig;
     } config;
 };
 

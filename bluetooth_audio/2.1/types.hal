@@ -31,6 +31,7 @@ import @2.0::AptxParameters;
 import @2.0::AptxAdaptiveParameters;
 import @2.0::AptxTwsParameters;
 import @2.0::BaCeltParameters;
+import @2.0::LhdcParameters;
 import @2.0::PcmParameters;
 import @2.0::BitsPerSample;
 
@@ -133,6 +134,7 @@ struct CodecConfiguration {
         AptxTwsParameters aptxTwsConfig;
         BaCeltParameters baCeltConfig;
         LC3Parameters lc3Config;
+        LhdcParameters lhdcConfig;
     } config;
 };
 
